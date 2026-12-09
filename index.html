@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Adriany Vidal 💗</title>
+
+<style>
+* {box-sizing:border-box}
+
+body {
+margin:0;
+font-family:Georgia,serif;
+text-align:center;
+background:linear-gradient(160deg,#ffe1ec,#fff5f8,#fbd3e4);
+color:#a3446b;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+.container {
+padding:45px 22px;
+max-width:600px;
+margin:auto;
+}
+
+.flower {
+font-size:85px;
+animation:pulse 2s infinite;
+}
+
+h1 {font-size:32px}
+h2 {color:#d46c95}
+
+p {
+font-size:18px;
+line-height:1.8;
+}
+
+button {
+background:#e58bab;
+color:white;
+border:0;
+padding:16px 27px;
+border-radius:30px;
+font-size:17px;
+margin-top:20px;
+}
+
+.card {
+display:none;
+background:white;
+padding:25px;
+border-radius:25px;
+margin-top:30px;
+box-shadow:0 5px 25px #e8afc4;
+animation:appear 1s;
+}
+
+.floating {
+position:fixed;
+bottom:-40px;
+animation:rise 7s linear forwards;
+pointer-events:none;
+}
+
+@keyframes rise {
+to {transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+@keyframes pulse {
+50% {transform:scale(1.15)}
+}
+
+@keyframes appear {
+from {opacity:0;transform:translateY(20px)}
+to {opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="flower">🌷</div>
+
+<h1>Jardim de Carinho</h1>
+
+<h2>Para Adriany Vidal 💗</h2>
+
+<p>
+Hoje preparei um cantinho especial,
+feito com muito carinho para você!
+</p>
+
+<div style="font-size:40px">🦋 🌸 🦋</div>
+
+<p>
+Porque você merece saber
+o quanto é especial!
+</p>
+
+<button onclick="abrirCarta()">
+💌 Abrir minha surpresa
+</button>
+
+<div class="card" id="carta">
+
+<h2>Minha querida irmã! ❤️</h2>
+
+<p>
+Adriany, quero que você saiba
+o quanto é especial na minha vida.
+</p>
+
+<p>
+Ter você como irmã é um presente
+que a vida me deu.
+</p>
+
+<p>
+Que nunca faltem motivos para sorrir,
+força para realizar seus sonhos,
+paz no coração e amor em seus dias.
+</p>
+
+<p>
+Nunca se esqueça de que existe
+alguém que torce muito por você.
+</p>
+
+<h2>Você é muito especial! 🌷</h2>
+
+<p>🌸 💗 🦋 💕 🌷</p>
+
+<p>
+<strong>
+Com amor, do seu irmão.<br>
+Estarei sempre torcendo por você! ❤️
+</strong>
+</p>
+
+</div>
+</div>
+
+<script>
+function abrirCarta() {
+document.getElementById("carta").style.display="block";
+document.querySelector("button").style.display="none";
+}
+
+function criarFlor() {
+let flor=document.createElement("div");
+flor.className="floating";
+
+let itens=["💗","💕","🌸","🌷","🦋","💖"];
+
+flor.innerHTML=itens[Math.floor(Math.random()*itens.length)];
+flor.style.left=Math.random()*100+"vw";
+flor.style.fontSize="25px";
+flor.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(flor);
+
+setTimeout(()=>flor.remove(),10000);
+}
+
+setInterval(criarFlor,500);
+</script>
+
+</body>
+</html>
